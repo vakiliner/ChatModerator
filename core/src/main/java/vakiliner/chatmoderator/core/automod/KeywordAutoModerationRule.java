@@ -1,6 +1,5 @@
 package vakiliner.chatmoderator.core.automod;
 
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
@@ -9,6 +8,7 @@ import java.util.Queue;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import com.google.common.collect.Lists;
 import com.google.common.collect.Queues;
 import com.google.gson.Gson;
 import vakiliner.chatmoderator.api.GsonAutoModerationRule;
@@ -51,8 +51,8 @@ public class KeywordAutoModerationRule extends BaseAutoModerationRule {
 		final List<String> words;
 		final List<String> cleanedWords;
 		{
-			List<StringBuilder> wordsBuilder = new ArrayList<>();
-			List<StringBuilder> cleanedWordsBuilder = new ArrayList<>();
+			List<StringBuilder> wordsBuilder = Lists.newArrayList();
+			List<StringBuilder> cleanedWordsBuilder = Lists.newArrayList();
 			wordsBuilder.add(new StringBuilder());
 			cleanedWordsBuilder.add(new StringBuilder());
 			for (int i = 0; i < rawMessage.length(); i++) {
@@ -68,8 +68,8 @@ public class KeywordAutoModerationRule extends BaseAutoModerationRule {
 				wordsBuilder.get(index).append(ch);
 				cleanedWordsBuilder.get(index).append(cleaner.getOrDefault(ch, String.valueOf(ch)));
 			}
-			words = wordsBuilder.stream().map(StringBuilder::toString).collect(Collectors.toCollection(ArrayList::new));
-			cleanedWords = cleanedWordsBuilder.stream().map(StringBuilder::toString).collect(Collectors.toCollection(ArrayList::new));
+			words = wordsBuilder.stream().map(StringBuilder::toString).collect(Collectors.toCollection(Lists::newArrayList));
+			cleanedWords = cleanedWordsBuilder.stream().map(StringBuilder::toString).collect(Collectors.toCollection(Lists::newArrayList));
 		}
 		int size = words.size();
 		TriggerMetadata metadata = this.triggerMetadata;
@@ -131,8 +131,8 @@ public class KeywordAutoModerationRule extends BaseAutoModerationRule {
 		final List<String> message;
 		final List<String> cleanedMessage;
 		{
-			List<StringBuilder> messageBuilder = new ArrayList<>();
-			List<StringBuilder> cleanedMessageBuilder = new ArrayList<>();
+			List<StringBuilder> messageBuilder = Lists.newArrayList();
+			List<StringBuilder> cleanedMessageBuilder = Lists.newArrayList();
 			messageBuilder.add(new StringBuilder());
 			cleanedMessageBuilder.add(new StringBuilder());
 			for (int i = 0; i < size; i++) {
@@ -209,7 +209,7 @@ public class KeywordAutoModerationRule extends BaseAutoModerationRule {
 		}
 
 		public void setKeywordFilter(Collection<String> keywordFilter) {
-			this.keywordFilter = Collections.unmodifiableList(new ArrayList<>(keywordFilter));
+			this.keywordFilter = Collections.unmodifiableList(Lists.newArrayList(keywordFilter));
 		}
 
 		public void setRegexPatterns(Collection<String> regexPatterns) {
@@ -217,7 +217,7 @@ public class KeywordAutoModerationRule extends BaseAutoModerationRule {
 		}
 
 		public void setAllowList(Collection<String> allowList) {
-			this.allowList = Collections.unmodifiableList(new ArrayList<>(allowList));
+			this.allowList = Collections.unmodifiableList(Lists.newArrayList(allowList));
 		}
 
 		public GsonKeywordTriggerMetadata toGson() {
