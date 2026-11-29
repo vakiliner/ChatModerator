@@ -1,7 +1,7 @@
 package vakiliner.chatmoderator.forge;
 
-import java.util.HashSet;
 import java.util.Set;
+import com.google.common.collect.Sets;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.ParseResults;
 import net.minecraft.command.CommandSource;
@@ -63,7 +63,7 @@ class ForgeListener {
 		this.manager.onChat(player, message, () -> event.setCanceled(true), () -> {
 			event.setCanceled(true);
 			ChatComponent component = ForgeParser.forge(event.getComponent());
-			Set<ChatCommandSender> recipients = new HashSet<>();
+			Set<ChatCommandSender> recipients = Sets.newHashSet();
 			MinecraftServer server = event.getPlayer().getServer();
 			recipients.add(this.manager.toChatCommandSender(server));
 			for (ServerPlayerEntity recipient : server.getPlayerList().getPlayers()) {

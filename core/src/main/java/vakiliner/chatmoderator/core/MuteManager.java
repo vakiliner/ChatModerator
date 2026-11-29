@@ -9,9 +9,9 @@ import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.util.Collections;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import com.google.common.collect.Maps;
 import com.google.gson.Gson;
 import vakiliner.chatcomponentapi.base.ChatOfflinePlayer;
 import vakiliner.chatmoderator.api.GsonMutedPlayer;
@@ -19,7 +19,7 @@ import vakiliner.chatmoderator.api.GsonMutes;
 import vakiliner.chatmoderator.core.MutedPlayer.ModeratorType;
 
 public class MuteManager {
-	private final Map<UUID, MutedPlayer> map = new HashMap<>();
+	private final Map<UUID, MutedPlayer> map = Maps.newHashMap();
 	private ThreadSaveConfig threadSaveConfig;
 	public Path filepath;
 

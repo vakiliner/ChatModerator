@@ -9,8 +9,8 @@ import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.util.Collection;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.Map;
+import com.google.common.collect.Maps;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -93,7 +93,7 @@ public abstract class ChatModerator {
 			switch (version - Short.MIN_VALUE) {
 				case 0:
 					config.showFailMessage(true);
-					Map<String, String> messages = new HashMap<>();
+					Map<String, String> messages = Maps.newHashMap();
 					messages.put("fail_send_message", "Ваше сообщение не было отправлено");
 					messages.put("fail_send_command", "Не удалось использовать команду");
 					messages.put("fail_reasons.muted", "Вы были ограничены");

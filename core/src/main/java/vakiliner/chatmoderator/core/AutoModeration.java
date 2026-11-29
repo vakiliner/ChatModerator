@@ -10,17 +10,16 @@ import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.TreeMap;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.function.Consumer;
 import com.google.common.collect.Lists;
+import com.google.common.collect.Maps;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import vakiliner.chatmoderator.api.GsonAutoMod;
@@ -37,7 +36,7 @@ import vakiliner.chatmoderator.core.automod.KeywordAutoModerationRule.TriggerMet
 public class AutoModeration {
 	private final ExecutorService threadPool = Executors.newCachedThreadPool();
 	private final List<BaseAutoModerationRule> rules = Lists.newArrayList();
-	public final Map<Character, String> cleaner = new HashMap<>();
+	public final Map<Character, String> cleaner = Maps.newHashMap();
 	public Path filepath;
 	public Path dictionaryPath;
 
@@ -57,7 +56,7 @@ public class AutoModeration {
 	private CheckResult check(ChatPlayer player, String message, EventType triggerType, boolean useThreadPool) throws InterruptedException {
 		Objects.requireNonNull(triggerType);
 		List<BaseAutoModerationRule> rules = Lists.newArrayList();
-		Map<BaseAutoModerationRule, MatchResult> triggeredRules = triggerType == EventType.MESSAGE ? new TreeMap<>((a, b) -> ((MessageActions) b.getActions()).muteTime() - ((MessageActions) a.getActions()).muteTime()) : new HashMap<>();
+		Map<BaseAutoModerationRule, MatchResult> triggeredRules = triggerType == EventType.MESSAGE ? Maps.newTreeMap((a, b) -> ((MessageActions) b.getActions()).muteTime() - ((MessageActions) a.getActions()).muteTime()) : Maps.newHashMap();
 		for (BaseAutoModerationRule rule : this.rules) {
 			if (rule.isEnabled() && rule.getEventType() == triggerType) rules.add(rule);
 		}

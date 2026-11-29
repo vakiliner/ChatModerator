@@ -2,7 +2,6 @@ package vakiliner.chatmoderator.bukkit;
 
 import java.nio.file.Path;
 import java.util.Collection;
-import java.util.HashSet;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.bukkit.Bukkit;
@@ -13,6 +12,7 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.permissions.Permissible;
 import org.bukkit.plugin.PluginDescriptionFile;
+import com.google.common.collect.Sets;
 import vakiliner.chatcomponentapi.ChatComponentAPIBukkitLoader;
 import vakiliner.chatcomponentapi.base.ChatCommandSender;
 import vakiliner.chatcomponentapi.component.ChatComponent;
@@ -89,7 +89,7 @@ public class BukkitChatModerator extends ChatModerator {
 	@Deprecated
 	@Override
 	public void broadcast(ChatComponent chatComponent, boolean admins) {
-		Set<ChatCommandSender> recipients = new HashSet<>();
+		Set<ChatCommandSender> recipients = Sets.newHashSet();
 		String permission = admins ? Server.BROADCAST_CHANNEL_ADMINISTRATIVE : Server.BROADCAST_CHANNEL_USERS;
 		for (Permissible permissible : Bukkit.getPluginManager().getPermissionSubscriptions(permission)) {
 			if (permissible instanceof CommandSender && permissible.hasPermission(permission)) {

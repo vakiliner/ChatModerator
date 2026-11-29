@@ -1,7 +1,6 @@
 package vakiliner.chatmoderator.fabric.mixin;
 
 import static java.util.Objects.requireNonNull;
-import java.util.HashSet;
 import java.util.Set;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -9,6 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import com.google.common.collect.Sets;
 import net.minecraft.network.protocol.game.ServerboundChatPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -68,7 +68,7 @@ abstract class ServerGamePacketListenerImplMixin {
 			manager.onChat(player, message, callbackInfo::cancel, () -> {
 				callbackInfo.cancel();
 				ChatTranslateComponent component = new ChatTranslateComponent("<%s> %s", "chat.type.text", player.getDisplayName(), new ChatTextComponent(message));
-				Set<ChatCommandSender> recipients = new HashSet<>();
+				Set<ChatCommandSender> recipients = Sets.newHashSet();
 				MinecraftServer server = this.server;
 				recipients.add(manager.toChatCommandSender(server));
 				for (ServerPlayer recipient : server.getPlayerList().getPlayers()) {
