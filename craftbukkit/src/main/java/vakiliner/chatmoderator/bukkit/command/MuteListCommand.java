@@ -36,7 +36,7 @@ public class MuteListCommand implements TabExecutor {
 			pageString = null;
 		}
 		Date now = new Date();
-		if (pageString != null && pageString.equals("get")) {
+		if ("get".equals(pageString)) {
 			if (args.length < 2) return false;
 			String targetName = args[1];
 			ChatOfflinePlayer player = this.manager.getOfflinePlayerIfCached(targetName);

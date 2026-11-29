@@ -1,6 +1,5 @@
 package vakiliner.chatmoderator.core.automod;
 
-import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -10,6 +9,7 @@ import java.util.Queue;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import com.google.common.collect.Queues;
 import com.google.gson.Gson;
 import vakiliner.chatmoderator.api.GsonAutoModerationRule;
 import vakiliner.chatmoderator.api.GsonKeywordTriggerMetadata;
@@ -77,7 +77,7 @@ public class KeywordAutoModerationRule extends BaseAutoModerationRule {
 			byte flags = parseFlags(rawAllow);
 			String allow = (flags > 0 ? rawAllow.replaceAll("^\\*\\s*|\\s*\\*$", "") : rawAllow).toLowerCase();
 			int count = allow.split(" ").length;
-			Queue<String> list = new ArrayDeque<>();
+			Queue<String> list = Queues.newArrayDeque();
 			for (int i = 0; size > i; i++) {
 				String word = words.get(i);
 				if (word == null) {
@@ -101,8 +101,8 @@ public class KeywordAutoModerationRule extends BaseAutoModerationRule {
 			byte flags = parseFlags(rawKeyword);
 			String keyword = (flags > 0 ? rawKeyword.replaceAll("^\\*\\s*|\\s*\\*$", "") : rawKeyword).toLowerCase();
 			int count = keyword.split(" ").length;
-			Queue<String> list = new ArrayDeque<>();
-			Queue<String> cleaned = new ArrayDeque<>();
+			Queue<String> list = Queues.newArrayDeque();
+			Queue<String> cleaned = Queues.newArrayDeque();
 			for (int i = 0; size > i; i++) {
 				String word = words.get(i);
 				String cleanedWord = cleanedWords.get(i);
