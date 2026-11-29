@@ -1,14 +1,15 @@
 package vakiliner.chatmoderator.core.automod;
 
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Queue;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import com.google.common.collect.Lists;
+import com.google.common.collect.Queues;
 import com.google.gson.Gson;
 import vakiliner.chatmoderator.api.GsonAutoModerationRule;
 import vakiliner.chatmoderator.api.GsonKeywordTriggerMetadata;
@@ -50,11 +51,12 @@ public class KeywordAutoModerationRule extends BaseAutoModerationRule {
 		final List<String> words;
 		final List<String> cleanedWords;
 		{
-			List<StringBuilder> wordsBuilder = new ArrayList<>();
-			List<StringBuilder> cleanedWordsBuilder = new ArrayList<>();
+			List<StringBuilder> wordsBuilder = Lists.newArrayList();
+			List<StringBuilder> cleanedWordsBuilder = Lists.newArrayList();
 			wordsBuilder.add(new StringBuilder());
 			cleanedWordsBuilder.add(new StringBuilder());
-			for (char ch : rawMessage.toCharArray()) {
+			for (int i = 0; i < rawMessage.length(); i++) {
+				char ch = rawMessage.charAt(i);
 				int index = wordsBuilder.size() - 1;
 				if (ch == ' ' || ch == '\n') {
 					if (ch != ' ' || wordsBuilder.get(index).length() > 0) {
@@ -64,10 +66,10 @@ public class KeywordAutoModerationRule extends BaseAutoModerationRule {
 					continue;
 				}
 				wordsBuilder.get(index).append(ch);
-				cleanedWordsBuilder.get(index).append(cleaner.getOrDefault(ch, Character.toString(ch)));
+				cleanedWordsBuilder.get(index).append(cleaner.getOrDefault(ch, String.valueOf(ch)));
 			}
-			words = new ArrayList<>(wordsBuilder.stream().map(StringBuilder::toString).collect(Collectors.toList()));
-			cleanedWords = new ArrayList<>(cleanedWordsBuilder.stream().map(StringBuilder::toString).collect(Collectors.toList()));
+			words = wordsBuilder.stream().map(StringBuilder::toString).collect(Collectors.toCollection(Lists::newArrayList));
+			cleanedWords = cleanedWordsBuilder.stream().map(StringBuilder::toString).collect(Collectors.toCollection(Lists::newArrayList));
 		}
 		int size = words.size();
 		TriggerMetadata metadata = this.triggerMetadata;
@@ -75,7 +77,7 @@ public class KeywordAutoModerationRule extends BaseAutoModerationRule {
 			byte flags = parseFlags(rawAllow);
 			String allow = (flags > 0 ? rawAllow.replaceAll("^\\*\\s*|\\s*\\*$", "") : rawAllow).toLowerCase();
 			int count = allow.split(" ").length;
-			LinkedList<String> list = new LinkedList<>();
+			Queue<String> list = Queues.newArrayDeque();
 			for (int i = 0; size > i; i++) {
 				String word = words.get(i);
 				if (word == null) {
@@ -84,7 +86,7 @@ public class KeywordAutoModerationRule extends BaseAutoModerationRule {
 				}
 				list.add(word);
 				if (list.size() < count) continue;
-				if (list.size() > count) list.removeFirst();
+				if (list.size() > count) list.remove();
 				String check = String.join(" ", list);
 				if (checkWord(check.toLowerCase(), allow, flags)) {
 					list.clear();
@@ -99,8 +101,8 @@ public class KeywordAutoModerationRule extends BaseAutoModerationRule {
 			byte flags = parseFlags(rawKeyword);
 			String keyword = (flags > 0 ? rawKeyword.replaceAll("^\\*\\s*|\\s*\\*$", "") : rawKeyword).toLowerCase();
 			int count = keyword.split(" ").length;
-			LinkedList<String> list = new LinkedList<>();
-			LinkedList<String> cleaned = new LinkedList<>();
+			Queue<String> list = Queues.newArrayDeque();
+			Queue<String> cleaned = Queues.newArrayDeque();
 			for (int i = 0; size > i; i++) {
 				String word = words.get(i);
 				String cleanedWord = cleanedWords.get(i);
@@ -113,8 +115,8 @@ public class KeywordAutoModerationRule extends BaseAutoModerationRule {
 				cleaned.add(cleanedWord);
 				if (list.size() < count) continue;
 				if (list.size() > count) {
-					list.removeFirst();
-					cleaned.removeFirst();
+					list.remove();
+					cleaned.remove();
 				}
 				String check = String.join(" ", list);
 				String cleanedCheck = String.join(" ", cleaned);
@@ -129,8 +131,8 @@ public class KeywordAutoModerationRule extends BaseAutoModerationRule {
 		final List<String> message;
 		final List<String> cleanedMessage;
 		{
-			List<StringBuilder> messageBuilder = new ArrayList<>();
-			List<StringBuilder> cleanedMessageBuilder = new ArrayList<>();
+			List<StringBuilder> messageBuilder = Lists.newArrayList();
+			List<StringBuilder> cleanedMessageBuilder = Lists.newArrayList();
 			messageBuilder.add(new StringBuilder());
 			cleanedMessageBuilder.add(new StringBuilder());
 			for (int i = 0; i < size; i++) {
@@ -207,7 +209,7 @@ public class KeywordAutoModerationRule extends BaseAutoModerationRule {
 		}
 
 		public void setKeywordFilter(Collection<String> keywordFilter) {
-			this.keywordFilter = Collections.unmodifiableList(new ArrayList<>(keywordFilter));
+			this.keywordFilter = Collections.unmodifiableList(Lists.newArrayList(keywordFilter));
 		}
 
 		public void setRegexPatterns(Collection<String> regexPatterns) {
@@ -215,7 +217,7 @@ public class KeywordAutoModerationRule extends BaseAutoModerationRule {
 		}
 
 		public void setAllowList(Collection<String> allowList) {
-			this.allowList = Collections.unmodifiableList(new ArrayList<>(allowList));
+			this.allowList = Collections.unmodifiableList(Lists.newArrayList(allowList));
 		}
 
 		public GsonKeywordTriggerMetadata toGson() {

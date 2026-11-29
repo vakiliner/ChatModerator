@@ -7,20 +7,19 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.TreeMap;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.function.Consumer;
+import com.google.common.collect.Lists;
+import com.google.common.collect.Maps;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import vakiliner.chatmoderator.api.GsonAutoMod;
@@ -36,8 +35,8 @@ import vakiliner.chatmoderator.core.automod.KeywordAutoModerationRule.TriggerMet
 
 public class AutoModeration {
 	private final ExecutorService threadPool = Executors.newCachedThreadPool();
-	private final List<BaseAutoModerationRule> rules = new ArrayList<>();
-	public final Map<Character, String> cleaner = new HashMap<>();
+	private final List<BaseAutoModerationRule> rules = Lists.newArrayList();
+	public final Map<Character, String> cleaner = Maps.newHashMap();
 	public Path filepath;
 	public Path dictionaryPath;
 
@@ -56,8 +55,8 @@ public class AutoModeration {
 
 	private CheckResult check(ChatPlayer player, String message, EventType triggerType, boolean useThreadPool) throws InterruptedException {
 		Objects.requireNonNull(triggerType);
-		ArrayList<BaseAutoModerationRule> rules = new ArrayList<>();
-		Map<BaseAutoModerationRule, MatchResult> triggeredRules = triggerType == EventType.MESSAGE ? new TreeMap<>((a, b) -> ((MessageActions) b.getActions()).muteTime() - ((MessageActions) a.getActions()).muteTime()) : new HashMap<>();
+		List<BaseAutoModerationRule> rules = Lists.newArrayList();
+		Map<BaseAutoModerationRule, MatchResult> triggeredRules = triggerType == EventType.MESSAGE ? Maps.newTreeMap((a, b) -> ((MessageActions) b.getActions()).muteTime() - ((MessageActions) a.getActions()).muteTime()) : Maps.newHashMap();
 		for (BaseAutoModerationRule rule : this.rules) {
 			if (rule.isEnabled() && rule.getEventType() == triggerType) rules.add(rule);
 		}
@@ -70,7 +69,7 @@ public class AutoModeration {
 		};
 		int size = checkResult.rules.size();
 		if (useThreadPool) {
-			List<Future<?>> waitlist = new ArrayList<>();
+			List<Future<?>> waitlist = Lists.newArrayList();
 			int index = 0;
 			for (BaseAutoModerationRule rule : checkResult.rules) {
 				if (size > ++index) {
@@ -249,7 +248,7 @@ public class AutoModeration {
 		private final String message;
 
 		private CheckResult(Collection<BaseAutoModerationRule> rules, Map<BaseAutoModerationRule, MatchResult> triggeredRules, String message) {
-			this.rules = Collections.unmodifiableList(new ArrayList<>(rules));
+			this.rules = Collections.unmodifiableList(Lists.newArrayList(rules));
 			this.triggeredRules = Collections.unmodifiableMap(triggeredRules);
 			this.message = message;
 		}

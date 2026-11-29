@@ -2,17 +2,18 @@ package vakiliner.chatmoderator.fabric;
 
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Collection;
-import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import com.google.common.collect.Maps;
+import com.google.common.collect.Sets;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.mojang.authlib.GameProfile;
@@ -50,7 +51,7 @@ public class FabricChatModerator extends ChatModerator {
 		try {
 			this.reloadConfig();
 		} catch (IOException err) {
-			throw new RuntimeException(err);
+			throw new UncheckedIOException(err);
 		}
 	}
 
@@ -79,12 +80,7 @@ public class FabricChatModerator extends ChatModerator {
 			}
 		}
 		if (configVersionType != null) {
-			final GsonConfig config;
-			try {
-				config = new Gson().fromJson(new InputStreamReader(Files.newInputStream(path), StandardCharsets.UTF_8), GsonConfig.class);
-			} catch (IOException err) {
-				throw err;
-			}
+			GsonConfig config = new Gson().fromJson(new InputStreamReader(Files.newInputStream(path), StandardCharsets.UTF_8), GsonConfig.class);
 			this.config.reload(config);
 			if (this.checkConfigUpdates(configVersionType) || configVersionType != ConfigVersionType.LATEST_FABRIC_FORGE) {
 				this.saveConfig();
@@ -104,7 +100,7 @@ public class FabricChatModerator extends ChatModerator {
 			this.config.showFailMessage(true);
 			this.config.logBlockedMessages(false);
 			this.config.logBlockedCommands(false);
-			Map<String, String> messages = new HashMap<>();
+			Map<String, String> messages = Maps.newHashMap();
 			messages.put("fail_send_message", "Ваше сообщение не было отправлено");
 			messages.put("fail_send_command", "Не удалось использовать команду");
 			messages.put("fail_reasons.muted", "Вы были ограничены");
@@ -172,7 +168,7 @@ public class FabricChatModerator extends ChatModerator {
 	@Deprecated
 	@Override
 	public void broadcast(ChatComponent component, boolean adminMessage) {
-		Set<ChatCommandSender> admins = new HashSet<>();
+		Set<ChatCommandSender> admins = Sets.newHashSet();
 		admins.add(this.toChatCommandSender(this.server));
 		for (ChatPlayer player : this.getOnlinePlayers()) {
 			if (adminMessage && !player.isOp()) continue;
