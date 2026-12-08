@@ -88,7 +88,7 @@ public class FabricChatModerator extends ChatModerator {
 		} else {
 			this.config.reload(new GsonConfig());
 			this.config.version(CONFIG_VERSION);
-			this.config.maxMessageLength(80);
+			this.config.maxMessageLength(100);
 			this.config.maxMuteReasonLength(50);
 			this.config.autoModerationEnabled(true);
 			this.config.autoModerationUseThreadPool(false);
