@@ -36,14 +36,12 @@ public class MuteCommand implements TabExecutor {
 		if (minutes.equalsIgnoreCase("infinite")) {
 			duration = null;
 		} else {
-			final double d;
 			try {
-				d = Double.parseDouble(minutes);
+				duration = (int) (Double.parseDouble(minutes) * 60);
 			} catch (NumberFormatException err) {
 				return false;
 			}
-			if (d < 0.1) return false;
-			duration = (int) (d * 60);
+			if (duration <= 0) return false;
 		}
 		String reason = args.length > 2 ? String.join(" ", Arrays.copyOfRange(args, 2, args.length)) : null;
 		int maxMuteReasonLength = this.manager.getConfig().maxMuteReasonLength();
