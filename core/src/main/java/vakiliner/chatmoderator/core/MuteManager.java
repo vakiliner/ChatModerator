@@ -16,11 +16,16 @@ import com.google.gson.Gson;
 import vakiliner.chatcomponentapi.base.ChatOfflinePlayer;
 import vakiliner.chatmoderator.api.GsonMutedPlayer;
 import vakiliner.chatmoderator.api.GsonMutes;
+import vakiliner.chatmoderator.base.ChatModerator;
 import vakiliner.chatmoderator.core.MutedPlayer.ModeratorType;
+import vakiliner.chatmoderator.util.ScheduledExecuteTask;
 
 public class MuteManager {
 	private final Map<UUID, MutedPlayer> map = Maps.newHashMap();
-	private ThreadSaveConfig threadSaveConfig;
+	public final ScheduledExecuteTask<?> saveTask = new ScheduledExecuteTask<>(ChatModerator.SCHEDULED_FILE_SAVE_SERVICE, () -> {
+		MuteManager.this.save();
+		return null;
+	}, 15);
 	public Path filepath;
 
 	public MutedPlayer get(UUID uuid) {
@@ -61,7 +66,7 @@ public class MuteManager {
 			if (mute != null && !mute.isExpired(now)) return false;
 			this.map.put(player.getUniqueId(), new MutedPlayer(player, moderator, moderatorType, now, duration, reason));
 		}
-		this.threadSaveConfig.save();
+		this.saveTask.submit();
 		return true;
 	}
 
@@ -76,23 +81,18 @@ public class MuteManager {
 		synchronized (this.map) {
 			mute = this.map.remove(uuid);
 		}
-		if (mute != null) this.threadSaveConfig.save();
+		if (mute != null) this.saveTask.submit();
 		return mute != null && !mute.isExpired();
 	}
 
 	public synchronized void setup(Path path) throws IOException {
-		if (this.threadSaveConfig != null) {
-			throw new IllegalStateException("Thread not stopped");
-		}
-		this.threadSaveConfig = new ThreadSaveConfig(this);
-		this.threadSaveConfig.start();
 		this.reload(path, true);
 		this.filepath = path;
 	}
 
+	@Deprecated
 	public synchronized void stop() throws IOException {
-		this.threadSaveConfig.interrupt();
-		this.threadSaveConfig = null;
+		this.saveTask.cancel();
 		Path filepath = this.filepath;
 		if (filepath != null) {
 			this.save(filepath);
@@ -160,39 +160,5 @@ public class MuteManager {
 			}
 		}
 		Files.write(path, new Gson().toJson(mutes).getBytes(StandardCharsets.UTF_8));
-	}
-}
-
-class ThreadSaveConfig extends Thread {
-	private final MuteManager manager;
-	private boolean save;
-
-	public ThreadSaveConfig(MuteManager manager) {
-		this.manager = manager;
-	}
-
-	@Override
-	public void run() {
-		try {
-			while (true) {
-				synchronized (this) {
-					if (!this.save) this.wait();
-					this.save = false;
-				}
-				try {
-					this.manager.save();
-				} catch (IOException err) {
-					err.printStackTrace();
-				}
-				Thread.sleep(15_000);
-			}
-		} catch (InterruptedException err) {
-			this.interrupt();
-		}
-	}
-
-	public synchronized void save() {
-		this.save = true;
-		this.notify();
 	}
 }

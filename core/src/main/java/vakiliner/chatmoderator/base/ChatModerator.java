@@ -1,5 +1,6 @@
 package vakiliner.chatmoderator.base;
 
+import static java.util.concurrent.TimeUnit.HOURS;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.UncheckedIOException;
@@ -10,6 +11,8 @@ import java.nio.file.Path;
 import java.util.Collection;
 import java.util.Date;
 import java.util.Map;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
 import com.google.common.collect.Maps;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
@@ -36,6 +39,7 @@ import vakiliner.chatmoderator.core.automod.EventType;
 import vakiliner.chatmoderator.core.automod.MessageActions;
 
 public abstract class ChatModerator {
+	public static final ScheduledExecutorService SCHEDULED_FILE_SAVE_SERVICE = Executors.newSingleThreadScheduledExecutor();
 	public static final int CONFIG_VERSION = Short.MIN_VALUE + 3;
 	public static final String ID = "chatmoderator";
 	public static ChatModerator MANAGER;
@@ -77,8 +81,14 @@ public abstract class ChatModerator {
 	}
 
 	protected void stop() {
+		SCHEDULED_FILE_SAVE_SERVICE.shutdownNow();
+		while (true) try {
+			if (SCHEDULED_FILE_SAVE_SERVICE.awaitTermination(1, HOURS)) break;
+		} catch (InterruptedException err) {
+			Thread.currentThread().interrupt();
+		}
 		try {
-			this.mutes.stop();
+			this.mutes.save();
 		} catch (IOException err) {
 			err.printStackTrace();
 		}
