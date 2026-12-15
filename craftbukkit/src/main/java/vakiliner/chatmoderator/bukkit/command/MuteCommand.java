@@ -4,6 +4,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
@@ -20,6 +21,7 @@ import vakiliner.chatmoderator.bukkit.BukkitChatModerator;
 import vakiliner.chatmoderator.core.MutedPlayer.ModeratorType;
 
 public class MuteCommand implements TabExecutor {
+	private static final Pattern VALID_DURATION = Pattern.compile("^[\\d.-]+$");
 	private final BukkitChatModerator manager;
 
 	public MuteCommand(BukkitChatModerator manager) {
@@ -36,6 +38,7 @@ public class MuteCommand implements TabExecutor {
 		if (minutes.equalsIgnoreCase("infinite")) {
 			duration = null;
 		} else {
+			if (!VALID_DURATION.matcher(minutes).find()) return false;
 			try {
 				duration = (int) (Double.parseDouble(minutes) * 60);
 			} catch (NumberFormatException err) {
