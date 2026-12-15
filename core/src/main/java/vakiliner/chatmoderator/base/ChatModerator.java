@@ -1,6 +1,5 @@
 package vakiliner.chatmoderator.base;
 
-import static java.util.concurrent.TimeUnit.HOURS;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.UncheckedIOException;
@@ -81,14 +80,8 @@ public abstract class ChatModerator {
 	}
 
 	protected void stop() {
-		SCHEDULED_FILE_SAVE_SERVICE.shutdownNow();
-		while (true) try {
-			if (SCHEDULED_FILE_SAVE_SERVICE.awaitTermination(1, HOURS)) break;
-		} catch (InterruptedException err) {
-			Thread.currentThread().interrupt();
-		}
 		try {
-			this.mutes.save();
+			this.mutes.stop();
 		} catch (IOException err) {
 			err.printStackTrace();
 		}

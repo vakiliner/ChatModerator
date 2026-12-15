@@ -90,9 +90,11 @@ public class MuteManager {
 		this.filepath = path;
 	}
 
-	@Deprecated
 	public synchronized void stop() throws IOException {
-		this.saveTask.cancel();
+		try {
+			this.saveTask.waitCancel().join();
+		} catch (Throwable ignore) {
+		}
 		Path filepath = this.filepath;
 		if (filepath != null) {
 			this.save(filepath);
