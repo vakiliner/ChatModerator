@@ -39,7 +39,7 @@ public class ScheduledExecuteTask<V> implements Callable<V> {
 		}
 		if (this.future != null && !this.future.isCancelled()) return;
 
-		long delay = (this.lastExecutingNanos - System.nanoTime()) / 1_000_000 + timeout;
+		long delay = (this.lastExecutingNanos - System.nanoTime()) / 1_000_000_000 + timeout;
 		if (delay > 0) {
 			this.future = this.executor.schedule(this, delay, SECONDS);
 		} else {
