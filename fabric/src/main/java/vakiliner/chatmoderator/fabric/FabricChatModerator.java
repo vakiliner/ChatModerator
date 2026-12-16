@@ -36,9 +36,11 @@ import vakiliner.chatmoderator.base.ChatPlayer;
 import vakiliner.chatmoderator.base.ChatPlayerList;
 import vakiliner.chatmoderator.base.ChatServer;
 import vakiliner.chatmoderator.base.Config;
+import vakiliner.chatmoderator.core.MutedPlayer;
 import vakiliner.chatmoderator.core.AutoModeration.CheckResult;
 import vakiliner.chatmoderator.core.automod.MessageActions;
 import vakiliner.chatmoderator.fabric.event.AutoModerationTriggerCallback;
+import vakiliner.chatmoderator.fabric.event.PlayerMuteEvents;
 
 public class FabricChatModerator extends ChatModerator {
 	public static final Logger LOGGER = LogManager.getLogger(ID);
@@ -159,6 +161,16 @@ public class FabricChatModerator extends ChatModerator {
 	@Override
 	protected boolean automodTrigger(ChatPlayer player, CheckResult checkResult, MessageActions actions) {
 		return AutoModerationTriggerCallback.EVENT.invoker().trigger(((vakiliner.chatcomponentapi.fabric.FabricChatPlayer) player).getPlayer(), checkResult, actions, true);
+	}
+
+	@Override
+	public void onMuted(MutedPlayer player) {
+		PlayerMuteEvents.MUTED.invoker().onMuted(player);
+	}
+
+	@Override
+	public void onUnmuted(MutedPlayer player) {
+		PlayerMuteEvents.UNMUTED.invoker().onUnmuted(player);
 	}
 
 	@Deprecated

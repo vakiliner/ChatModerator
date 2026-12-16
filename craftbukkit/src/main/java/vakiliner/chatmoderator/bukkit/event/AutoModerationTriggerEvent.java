@@ -17,7 +17,7 @@ public class AutoModerationTriggerEvent extends Event implements Cancellable {
 	private final Player sender;
 	private final CheckResult checkResult;
 	private final MessageActions actions;
-	private boolean cancel = false;
+	private boolean cancel;
 
 	public AutoModerationTriggerEvent(Player sender, CheckResult checkResult, MessageActions actions) {
 		this.sender = requireNonNull(sender);

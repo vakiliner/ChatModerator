@@ -1,5 +1,6 @@
 package vakiliner.chatmoderator.core;
 
+import static java.util.Objects.requireNonNull;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -16,12 +17,18 @@ import com.google.gson.Gson;
 import vakiliner.chatcomponentapi.base.ChatOfflinePlayer;
 import vakiliner.chatmoderator.api.GsonMutedPlayer;
 import vakiliner.chatmoderator.api.GsonMutes;
+import vakiliner.chatmoderator.base.ChatModerator;
 import vakiliner.chatmoderator.core.MutedPlayer.ModeratorType;
 
 public class MuteManager {
+	private final ChatModerator manager;
 	private final Map<UUID, MutedPlayer> map = Maps.newHashMap();
 	private ThreadSaveConfig threadSaveConfig;
 	public Path filepath;
+
+	public MuteManager(ChatModerator manager) {
+		this.manager = requireNonNull(manager);
+	}
 
 	public MutedPlayer get(UUID uuid) {
 		return this.map.get(uuid);
@@ -56,12 +63,15 @@ public class MuteManager {
 
 	public boolean mute(ChatOfflinePlayer player, String moderator, ModeratorType moderatorType, Integer duration, String reason) {
 		Date now = new Date();
+		MutedPlayer mute;
 		synchronized (this.map) {
-			MutedPlayer mute = this.map.get(player.getUniqueId());
+			mute = this.map.get(player.getUniqueId());
 			if (mute != null && !mute.isExpired(now)) return false;
-			this.map.put(player.getUniqueId(), new MutedPlayer(player, moderator, moderatorType, now, duration, reason));
+			mute = new MutedPlayer(player, moderator, moderatorType, now, duration, reason);
+			this.map.put(player.getUniqueId(), mute);
 		}
 		this.threadSaveConfig.save();
+		this.manager.onMuted(mute);
 		return true;
 	}
 
@@ -76,7 +86,10 @@ public class MuteManager {
 		synchronized (this.map) {
 			mute = this.map.remove(uuid);
 		}
-		if (mute != null) this.threadSaveConfig.save();
+		if (mute != null) {
+			this.threadSaveConfig.save();
+			this.manager.onUnmuted(mute);
+		}
 		return mute != null && !mute.isExpired();
 	}
 

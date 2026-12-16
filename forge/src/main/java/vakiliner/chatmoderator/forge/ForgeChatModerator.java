@@ -40,9 +40,12 @@ import vakiliner.chatmoderator.base.ChatPlayer;
 import vakiliner.chatmoderator.base.ChatPlayerList;
 import vakiliner.chatmoderator.base.ChatServer;
 import vakiliner.chatmoderator.base.Config;
+import vakiliner.chatmoderator.core.MutedPlayer;
 import vakiliner.chatmoderator.core.AutoModeration.CheckResult;
 import vakiliner.chatmoderator.core.automod.MessageActions;
 import vakiliner.chatmoderator.forge.event.AutoModerationTriggerEvent;
+import vakiliner.chatmoderator.forge.event.PlayerMutedEvent;
+import vakiliner.chatmoderator.forge.event.PlayerUnmutedEvent;
 
 public class ForgeChatModerator extends ChatModerator {
 	public static final Logger LOGGER = LogManager.getLogger(ID);
@@ -179,7 +182,20 @@ public class ForgeChatModerator extends ChatModerator {
 
 	@Override
 	protected boolean automodTrigger(ChatPlayer player, CheckResult checkResult, MessageActions actions) {
-		return !MinecraftForge.EVENT_BUS.post(new AutoModerationTriggerEvent(((vakiliner.chatcomponentapi.forge.ForgeChatPlayer) player).getPlayer(), checkResult, actions));
+		AutoModerationTriggerEvent event = new AutoModerationTriggerEvent(((vakiliner.chatcomponentapi.forge.ForgeChatPlayer) player).getPlayer(), checkResult, actions);
+		return !MinecraftForge.EVENT_BUS.post(event);
+	}
+
+	@Override
+	public void onMuted(MutedPlayer player) {
+		PlayerMutedEvent event = new PlayerMutedEvent(player);
+		MinecraftForge.EVENT_BUS.post(event);
+	}
+
+	@Override
+	public void onUnmuted(MutedPlayer player) {
+		PlayerUnmutedEvent event = new PlayerUnmutedEvent(player);
+		MinecraftForge.EVENT_BUS.post(event);
 	}
 
 	@Deprecated
