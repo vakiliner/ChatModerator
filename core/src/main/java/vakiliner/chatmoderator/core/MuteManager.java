@@ -63,14 +63,15 @@ public class MuteManager {
 
 	public boolean mute(ChatOfflinePlayer player, String moderator, ModeratorType moderatorType, Integer duration, String reason) {
 		Date now = new Date();
+		MutedPlayer mute;
 		synchronized (this.map) {
-			MutedPlayer mute = this.map.get(player.getUniqueId());
+			mute = this.map.get(player.getUniqueId());
 			if (mute != null && !mute.isExpired(now)) return false;
 			mute = new MutedPlayer(player, moderator, moderatorType, now, duration, reason);
 			this.map.put(player.getUniqueId(), mute);
-			this.manager.onMuted(mute);
 		}
 		this.threadSaveConfig.save();
+		this.manager.onMuted(mute);
 		return true;
 	}
 
