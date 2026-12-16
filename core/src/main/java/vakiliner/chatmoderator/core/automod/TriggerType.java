@@ -1,7 +1,7 @@
 package vakiliner.chatmoderator.core.automod;
 
+import static java.util.Objects.requireNonNull;
 import java.util.Map;
-import java.util.Objects;
 import java.util.function.BiFunction;
 import com.google.common.collect.Maps;
 import vakiliner.chatmoderator.api.GsonAutoModerationRule;
@@ -16,7 +16,7 @@ public class TriggerType<Rule extends BaseAutoModerationRule> {
 
 	public TriggerType(int type, BiFunction<AutoModeration, GsonAutoModerationRule, Rule> constructor) {
 		this.type = type;
-		this.constructor = Objects.requireNonNull(constructor);
+		this.constructor = requireNonNull(constructor);
 		BY_INT.put(this.asInt(), this);
 	}
 

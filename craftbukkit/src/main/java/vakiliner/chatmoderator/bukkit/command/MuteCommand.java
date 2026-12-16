@@ -1,5 +1,6 @@
 package vakiliner.chatmoderator.bukkit.command;
 
+import static java.util.Objects.requireNonNull;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
@@ -23,7 +24,7 @@ public class MuteCommand implements TabExecutor {
 	private final BukkitChatModerator manager;
 
 	public MuteCommand(BukkitChatModerator manager) {
-		this.manager = manager;
+		this.manager = requireNonNull(manager);
 	}
 
 	@Override

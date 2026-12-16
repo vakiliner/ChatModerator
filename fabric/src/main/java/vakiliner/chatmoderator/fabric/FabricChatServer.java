@@ -1,5 +1,6 @@
 package vakiliner.chatmoderator.fabric;
 
+import static java.util.Objects.requireNonNull;
 import net.minecraft.server.MinecraftServer;
 import vakiliner.chatmoderator.base.ChatPlayerList;
 import vakiliner.chatmoderator.base.ChatServer;
@@ -9,7 +10,7 @@ public class FabricChatServer extends vakiliner.chatcomponentapi.fabric.FabricCh
 
 	public FabricChatServer(FabricChatModerator manager, MinecraftServer server) {
 		super(FabricChatModerator.PARSER, server);
-		this.manager = manager;
+		this.manager = requireNonNull(manager);
 	}
 
 	@Override

@@ -1,5 +1,6 @@
 package vakiliner.chatmoderator.forge.event;
 
+import static java.util.Objects.requireNonNull;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.entity.player.ServerPlayerEntity;
@@ -17,9 +18,9 @@ public class AutoModerationTriggerEvent extends Event {
 	private final MessageActions actions;
 
 	public AutoModerationTriggerEvent(ServerPlayerEntity sender, CheckResult checkResult, MessageActions actions) {
-		this.sender = sender;
-		this.checkResult = checkResult;
-		this.actions = actions;
+		this.sender = requireNonNull(sender);
+		this.checkResult = requireNonNull(checkResult);
+		this.actions = requireNonNull(actions);
 	}
 
 	public ServerPlayerEntity getSender() {

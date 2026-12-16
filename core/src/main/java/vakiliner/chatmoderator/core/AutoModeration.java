@@ -1,5 +1,6 @@
 package vakiliner.chatmoderator.core;
 
+import static java.util.Objects.requireNonNull;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -12,7 +13,6 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -54,7 +54,7 @@ public class AutoModeration {
 	}
 
 	private CheckResult check(ChatPlayer player, String message, EventType triggerType, boolean useThreadPool) throws InterruptedException {
-		Objects.requireNonNull(triggerType);
+		requireNonNull(triggerType);
 		List<BaseAutoModerationRule> rules = Lists.newArrayList();
 		Map<BaseAutoModerationRule, MatchResult> triggeredRules = triggerType == EventType.MESSAGE ? Maps.newTreeMap((a, b) -> ((MessageActions) b.getActions()).muteTime() - ((MessageActions) a.getActions()).muteTime()) : Maps.newHashMap();
 		for (BaseAutoModerationRule rule : this.rules) {

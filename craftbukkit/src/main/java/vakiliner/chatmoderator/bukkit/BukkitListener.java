@@ -1,5 +1,6 @@
 package vakiliner.chatmoderator.bukkit;
 
+import static java.util.Objects.requireNonNull;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -11,7 +12,7 @@ public class BukkitListener implements Listener {
 	private final BukkitChatModerator manager;
 
 	protected BukkitListener(BukkitChatModerator manager) {
-		this.manager = manager;
+		this.manager = requireNonNull(manager);
 	}
 
 	@EventHandler(ignoreCancelled = true)

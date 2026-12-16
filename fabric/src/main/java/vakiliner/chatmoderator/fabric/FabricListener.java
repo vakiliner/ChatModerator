@@ -1,5 +1,6 @@
 package vakiliner.chatmoderator.fabric;
 
+import static java.util.Objects.requireNonNull;
 import com.mojang.brigadier.CommandDispatcher;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.ServerStarted;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.ServerStopped;
@@ -12,7 +13,7 @@ class FabricListener implements ServerStarted, ServerStopping, ServerStopped {
 	private final FabricChatModerator manager;
 
 	protected FabricListener(FabricChatModerator manager) {
-		this.manager = manager;
+		this.manager = requireNonNull(manager);
 	}
 
 	@Override

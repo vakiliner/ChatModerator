@@ -1,5 +1,6 @@
 package vakiliner.chatmoderator.forge;
 
+import static java.util.Objects.requireNonNull;
 import net.minecraft.server.MinecraftServer;
 import vakiliner.chatmoderator.base.ChatPlayerList;
 import vakiliner.chatmoderator.base.ChatServer;
@@ -9,7 +10,7 @@ public class ForgeChatServer extends vakiliner.chatcomponentapi.forge.ForgeChatS
 
 	public ForgeChatServer(ForgeChatModerator manager, MinecraftServer server) {
 		super(ForgeChatModerator.PARSER, server);
-		this.manager = manager;
+		this.manager = requireNonNull(manager);
 	}
 
 	@Override

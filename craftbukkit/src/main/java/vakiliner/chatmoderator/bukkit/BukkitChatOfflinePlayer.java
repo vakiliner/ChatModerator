@@ -1,5 +1,6 @@
 package vakiliner.chatmoderator.bukkit;
 
+import static java.util.Objects.requireNonNull;
 import java.util.Date;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
@@ -12,7 +13,7 @@ public class BukkitChatOfflinePlayer extends vakiliner.chatcomponentapi.craftbuk
 
 	public BukkitChatOfflinePlayer(BukkitChatModerator manager, OfflinePlayer player) {
 		super(BukkitChatModerator.PARSER, player);
-		this.manager = manager;
+		this.manager = requireNonNull(manager);
 	}
 
 	@Override

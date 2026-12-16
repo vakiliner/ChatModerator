@@ -1,5 +1,6 @@
 package vakiliner.chatmoderator.forge;
 
+import static java.util.Objects.requireNonNull;
 import java.util.Date;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import vakiliner.chatmoderator.base.ChatPlayer;
@@ -11,7 +12,7 @@ public class ForgeChatPlayer extends vakiliner.chatcomponentapi.forge.ForgeChatP
 
 	public ForgeChatPlayer(ForgeChatModerator manager, ServerPlayerEntity player) {
 		super(ForgeChatModerator.PARSER, player);
-		this.manager = manager;
+		this.manager = requireNonNull(manager);
 	}
 
 	@Override
