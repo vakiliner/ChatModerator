@@ -36,7 +36,7 @@ public class MuteCommand {
 		}).then(Commands.argument("target", GameProfileArgument.gameProfile()).suggests((context, builder) -> {
 			Date now = new Date();
 			return SharedSuggestionProvider.suggest(context.getSource().getServer().getPlayerList().getPlayers().stream().filter((player) -> manager.mutes.get(player.getUUID(), now) == null).map((player) -> player.getGameProfile().getName()).collect(Collectors.toList()), builder);
-		}).then(Commands.argument("minutes", DoubleArgumentType.doubleArg(0.1)).then(Commands.argument("reason", StringArgumentType.greedyString()).executes((context) -> {
+		}).then(Commands.argument("minutes", DoubleArgumentType.doubleArg(0.1, (double) Integer.MAX_VALUE / 60)).then(Commands.argument("reason", StringArgumentType.greedyString()).executes((context) -> {
 			Collection<GameProfile> collection = GameProfileArgument.getGameProfiles(context, "target");
 			double minutes = DoubleArgumentType.getDouble(context, "minutes");
 			String reason = StringArgumentType.getString(context, "reason");
