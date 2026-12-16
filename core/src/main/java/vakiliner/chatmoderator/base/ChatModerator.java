@@ -41,7 +41,6 @@ public abstract class ChatModerator {
 	public static final ScheduledExecutorService SCHEDULED_FILE_SAVE_SERVICE = Executors.newSingleThreadScheduledExecutor((r) -> {
 		Thread thread = new Thread(r);
 		thread.setDaemon(true);
-		thread.setUncaughtExceptionHandler((th, throwable) -> throwable.printStackTrace());
 		return thread;
 	});
 	public static final int CONFIG_VERSION = Short.MIN_VALUE + 3;
