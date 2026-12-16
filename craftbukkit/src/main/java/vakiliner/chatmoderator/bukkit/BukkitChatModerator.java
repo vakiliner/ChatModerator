@@ -26,6 +26,9 @@ import vakiliner.chatmoderator.base.ChatPlayerList;
 import vakiliner.chatmoderator.base.ChatServer;
 import vakiliner.chatmoderator.base.Config;
 import vakiliner.chatmoderator.bukkit.event.AutoModerationTriggerEvent;
+import vakiliner.chatmoderator.bukkit.event.PlayerMutedEvent;
+import vakiliner.chatmoderator.bukkit.event.PlayerUnmutedEvent;
+import vakiliner.chatmoderator.core.MutedPlayer;
 import vakiliner.chatmoderator.core.AutoModeration.CheckResult;
 import vakiliner.chatmoderator.core.automod.MessageActions;
 
@@ -111,6 +114,18 @@ public class BukkitChatModerator extends ChatModerator {
 		AutoModerationTriggerEvent event = new AutoModerationTriggerEvent(((vakiliner.chatcomponentapi.craftbukkit.BukkitChatPlayer) player).getPlayer(), checkResult, actions, !Bukkit.isPrimaryThread());
 		Bukkit.getPluginManager().callEvent(event);
 		return !event.isCancelled();
+	}
+
+	@Override
+	public void onMuted(MutedPlayer player) {
+		PlayerMutedEvent event = new PlayerMutedEvent(player, !Bukkit.isPrimaryThread());
+		Bukkit.getPluginManager().callEvent(event);
+	}
+
+	@Override
+	public void onUnmuted(MutedPlayer player) {
+		PlayerUnmutedEvent event = new PlayerUnmutedEvent(player, !Bukkit.isPrimaryThread());
+		Bukkit.getPluginManager().callEvent(event);
 	}
 
 	public ChatOfflinePlayer getOfflinePlayerIfCached(String name) {

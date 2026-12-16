@@ -40,7 +40,7 @@ public abstract class ChatModerator {
 	public static final String ID = "chatmoderator";
 	public static ChatModerator MANAGER;
 	public final AutoModeration automod = new AutoModeration();
-	public final MuteManager mutes = new MuteManager();
+	public final MuteManager mutes = new MuteManager(this);
 
 	public ChatModerator() {
 		synchronized (ChatModerator.class) {
@@ -390,6 +390,10 @@ public abstract class ChatModerator {
 	}
 
 	protected abstract boolean automodTrigger(ChatPlayer player, CheckResult checkResult, MessageActions actions);
+
+	public abstract void onMuted(MutedPlayer player);
+
+	public abstract void onUnmuted(MutedPlayer player);
 
 	private static void time(StringBuilder builder, float time, String one, String two, String some) {
 		if (time > 100) time = (float) (int) (time * 1) / 1;
