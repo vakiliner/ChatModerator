@@ -1,5 +1,6 @@
 package vakiliner.chatmoderator.forge;
 
+import static java.util.Objects.requireNonNull;
 import java.util.Date;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.server.MinecraftServer;
@@ -11,7 +12,7 @@ public class ForgeChatOfflinePlayer extends vakiliner.chatcomponentapi.forge.For
 
 	public ForgeChatOfflinePlayer(ForgeChatModerator manager, MinecraftServer server, GameProfile gameProfile) {
 		super(ForgeChatModerator.PARSER, server, gameProfile);
-		this.manager = manager;
+		this.manager = requireNonNull(manager);
 	}
 
 	@Deprecated

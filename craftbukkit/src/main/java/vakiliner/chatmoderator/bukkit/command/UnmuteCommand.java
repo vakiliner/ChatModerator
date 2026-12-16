@@ -1,5 +1,6 @@
 package vakiliner.chatmoderator.bukkit.command;
 
+import static java.util.Objects.requireNonNull;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -16,7 +17,7 @@ public class UnmuteCommand implements TabExecutor {
 	private final BukkitChatModerator manager;
 
 	public UnmuteCommand(BukkitChatModerator manager) {
-		this.manager = manager;
+		this.manager = requireNonNull(manager);
 	}
 
 	@Override

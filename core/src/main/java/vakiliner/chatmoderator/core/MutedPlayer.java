@@ -1,8 +1,8 @@
 package vakiliner.chatmoderator.core;
 
+import static java.util.Objects.requireNonNull;
 import java.util.Date;
 import java.util.Map;
-import java.util.Objects;
 import java.util.UUID;
 import com.google.common.collect.Maps;
 import vakiliner.chatcomponentapi.base.ChatOfflinePlayer;
@@ -21,11 +21,11 @@ public class MutedPlayer {
 	}
 
 	public MutedPlayer(UUID uuid, String name, String moderator, ModeratorType moderatorType, Date given, Integer duration, String reason) {
-		this.uuid = Objects.requireNonNull(uuid);
-		this.name = Objects.requireNonNull(name);
-		this.moderator = Objects.requireNonNull(moderator);
-		this.moderatorType = Objects.requireNonNull(moderatorType);
-		this.given = Objects.requireNonNull(given);
+		this.uuid = requireNonNull(uuid);
+		this.name = requireNonNull(name);
+		this.moderator = requireNonNull(moderator);
+		this.moderatorType = requireNonNull(moderatorType);
+		this.given = requireNonNull(given);
 		this.duration = duration;
 		this.reason = reason;
 	}

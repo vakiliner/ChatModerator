@@ -1,5 +1,6 @@
 package vakiliner.chatmoderator.bukkit;
 
+import static java.util.Objects.requireNonNull;
 import java.nio.file.Path;
 import java.util.Collection;
 import java.util.Set;
@@ -34,7 +35,7 @@ public class BukkitChatModerator extends ChatModerator {
 	private ChatModeratorPlugin plugin;
 
 	void init(ChatModeratorPlugin plugin) {
-		this.plugin = plugin;
+		this.plugin = requireNonNull(plugin);
 		this.plugin.reloadConfig();
 		this.setup();
 	}

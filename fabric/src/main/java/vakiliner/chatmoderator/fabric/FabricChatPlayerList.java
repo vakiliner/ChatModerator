@@ -1,5 +1,6 @@
 package vakiliner.chatmoderator.fabric;
 
+import static java.util.Objects.requireNonNull;
 import java.util.Collection;
 import java.util.UUID;
 import com.google.common.collect.Collections2;
@@ -13,7 +14,7 @@ public class FabricChatPlayerList extends vakiliner.chatcomponentapi.fabric.Fabr
 
 	public FabricChatPlayerList(FabricChatModerator manager, PlayerList playerList) {
 		super(FabricChatModerator.PARSER, playerList);
-		this.manager = manager;
+		this.manager = requireNonNull(manager);
 	}
 
 	@Override

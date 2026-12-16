@@ -1,5 +1,6 @@
 package vakiliner.chatmoderator.bukkit.event;
 
+import static java.util.Objects.requireNonNull;
 import java.util.List;
 import java.util.Map;
 import org.bukkit.entity.Player;
@@ -19,16 +20,16 @@ public class AutoModerationTriggerEvent extends Event implements Cancellable {
 	private boolean cancel = false;
 
 	public AutoModerationTriggerEvent(Player sender, CheckResult checkResult, MessageActions actions) {
-		this.sender = sender;
-		this.checkResult = checkResult;
-		this.actions = actions;
+		this.sender = requireNonNull(sender);
+		this.checkResult = requireNonNull(checkResult);
+		this.actions = requireNonNull(actions);
 	}
 
 	public AutoModerationTriggerEvent(Player sender, CheckResult checkResult, MessageActions actions, boolean isAsync) {
 		super(isAsync);
-		this.sender = sender;
-		this.checkResult = checkResult;
-		this.actions = actions;
+		this.sender = requireNonNull(sender);
+		this.checkResult = requireNonNull(checkResult);
+		this.actions = requireNonNull(actions);
 	}
 
 	public Player getSender() {

@@ -1,6 +1,6 @@
 package vakiliner.chatmoderator.core.automod;
 
-import java.util.Objects;
+import static java.util.Objects.requireNonNull;
 import java.util.Optional;
 import vakiliner.chatmoderator.api.GsonAutoModerationRule;
 import vakiliner.chatmoderator.base.ChatPlayer;
@@ -14,20 +14,20 @@ public abstract class BaseAutoModerationRule {
 	protected final BaseActions actions;
 
 	public BaseAutoModerationRule(AutoModeration automod, String name, EventType eventType) {
-		if (!this.isSupportEventType(this.eventType = Objects.requireNonNull(eventType))) {
+		if (!this.isSupportEventType(this.eventType = requireNonNull(eventType))) {
 			throw new IllegalArgumentException("Event type not support");
 		}
-		this.automod = automod;
-		this.name = Objects.requireNonNull(name);
+		this.automod = requireNonNull(automod);
+		this.name = requireNonNull(name);
 		this.actions = this.eventType.createActions();
 	}
 
 	public BaseAutoModerationRule(AutoModeration automod, GsonAutoModerationRule rule) {
-		if (!this.isSupportEventType(this.eventType = Objects.requireNonNull(EventType.getByInt(rule.event_type)))) {
+		if (!this.isSupportEventType(this.eventType = requireNonNull(EventType.getByInt(rule.event_type)))) {
 			throw new IllegalArgumentException("Event type not support");
 		}
-		this.automod = automod;
-		this.name = Objects.requireNonNull(rule.name);
+		this.automod = requireNonNull(automod);
+		this.name = requireNonNull(rule.name);
 		this.enabled = Optional.ofNullable(rule.enabled).orElse(false);
 		this.actions = this.eventType.createActions(rule.actions);
 	}
@@ -53,7 +53,7 @@ public abstract class BaseAutoModerationRule {
 	}
 
 	public void setName(String name) {
-		this.name = Objects.requireNonNull(name);
+		this.name = requireNonNull(name);
 	}
 
 	public void setEnabled(boolean enabled) {

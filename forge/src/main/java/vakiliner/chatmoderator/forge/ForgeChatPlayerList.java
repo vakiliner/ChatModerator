@@ -1,5 +1,6 @@
 package vakiliner.chatmoderator.forge;
 
+import static java.util.Objects.requireNonNull;
 import java.util.Collection;
 import java.util.UUID;
 import com.google.common.collect.Collections2;
@@ -13,7 +14,7 @@ public class ForgeChatPlayerList extends vakiliner.chatcomponentapi.forge.ForgeC
 
 	public ForgeChatPlayerList(ForgeChatModerator manager, PlayerList playerList) {
 		super(ForgeChatModerator.PARSER, playerList);
-		this.manager = manager;
+		this.manager = requireNonNull(manager);
 	}
 
 	@Override

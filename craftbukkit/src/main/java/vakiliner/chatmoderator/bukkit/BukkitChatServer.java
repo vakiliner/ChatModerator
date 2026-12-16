@@ -1,5 +1,6 @@
 package vakiliner.chatmoderator.bukkit;
 
+import static java.util.Objects.requireNonNull;
 import java.util.Collection;
 import java.util.UUID;
 import org.bukkit.Server;
@@ -13,7 +14,7 @@ public class BukkitChatServer extends vakiliner.chatcomponentapi.craftbukkit.Buk
 
 	public BukkitChatServer(BukkitChatModerator manager, Server server) {
 		super(BukkitChatModerator.PARSER, server);
-		this.manager = manager;
+		this.manager = requireNonNull(manager);
 	}
 
 	@Override

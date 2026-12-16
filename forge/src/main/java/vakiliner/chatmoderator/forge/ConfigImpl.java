@@ -1,7 +1,7 @@
 package vakiliner.chatmoderator.forge;
 
+import static java.util.Objects.requireNonNull;
 import java.util.Map;
-import java.util.Objects;
 import com.google.common.collect.Maps;
 import vakiliner.chatmoderator.api.GsonConfig;
 import vakiliner.chatmoderator.base.Config;
@@ -10,7 +10,7 @@ class ConfigImpl implements Config {
 	protected GsonConfig config;
 
 	void reload(GsonConfig config) {
-		this.config = config;
+		this.config = requireNonNull(config);
 	}
 
 	@Override
@@ -146,12 +146,12 @@ class ConfigImpl implements Config {
 	@Override
 	public String message(String key, boolean required) {
 		String message = this.messages().get(key);
-		if (required) Objects.requireNonNull(message, "Message not found");
+		if (required) requireNonNull(message, "Message not found");
 		return message;
 	}
 
 	private Map<String, String> messages() {
-		return Objects.requireNonNull(this.config.messages, "Config not have a messages property");
+		return requireNonNull(this.config.messages, "Config not have a messages property");
 	}
 
 	@Override

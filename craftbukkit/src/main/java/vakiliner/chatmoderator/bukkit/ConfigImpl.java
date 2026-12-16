@@ -1,7 +1,7 @@
 package vakiliner.chatmoderator.bukkit;
 
+import static java.util.Objects.requireNonNull;
 import java.util.Map;
-import java.util.Objects;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import vakiliner.chatmoderator.base.Config;
@@ -10,7 +10,7 @@ class ConfigImpl implements Config {
 	private FileConfiguration configuration;
 
 	void reload(FileConfiguration configuration) {
-		this.configuration = configuration;
+		this.configuration = requireNonNull(configuration);
 	}
 
 	@Override
@@ -146,12 +146,12 @@ class ConfigImpl implements Config {
 	@Override
 	public String message(String key, boolean required) {
 		String message = this.messages().getString(key);
-		if (required) Objects.requireNonNull(message, "Message not found");
+		if (required) requireNonNull(message, "Message not found");
 		return message;
 	}
 
 	private ConfigurationSection messages() {
-		return Objects.requireNonNull(this.configuration.getConfigurationSection("messages"), "Config not have a messages property");
+		return requireNonNull(this.configuration.getConfigurationSection("messages"), "Config not have a messages property");
 	}
 
 	@Override

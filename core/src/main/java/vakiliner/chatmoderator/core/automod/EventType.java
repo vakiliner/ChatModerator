@@ -1,5 +1,6 @@
 package vakiliner.chatmoderator.core.automod;
 
+import static java.util.Objects.requireNonNull;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -16,8 +17,8 @@ public enum EventType {
 
 	private EventType(int type, Supplier<BaseActions> constructor, Function<GsonAutoModerationRule.Actions, BaseActions> constructor2) {
 		this.type = type;
-		this.constructor = constructor;
-		this.constructor2 = constructor2;
+		this.constructor = requireNonNull(constructor);
+		this.constructor2 = requireNonNull(constructor2);
 	}
 
 	public int asInt() {

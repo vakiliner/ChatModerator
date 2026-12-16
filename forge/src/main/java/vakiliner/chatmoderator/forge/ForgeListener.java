@@ -1,5 +1,6 @@
 package vakiliner.chatmoderator.forge;
 
+import static java.util.Objects.requireNonNull;
 import java.util.Set;
 import com.google.common.collect.Sets;
 import com.mojang.brigadier.CommandDispatcher;
@@ -29,7 +30,7 @@ class ForgeListener {
 	private final ForgeChatModerator manager;
 
 	public ForgeListener(ForgeChatModerator manager) {
-		this.manager = manager;
+		this.manager = requireNonNull(manager);
 	}
 
 	@SubscribeEvent

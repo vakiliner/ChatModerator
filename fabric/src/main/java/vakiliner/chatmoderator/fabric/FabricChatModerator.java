@@ -1,5 +1,6 @@
 package vakiliner.chatmoderator.fabric;
 
+import static java.util.Objects.requireNonNull;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.UncheckedIOException;
@@ -47,7 +48,7 @@ public class FabricChatModerator extends ChatModerator {
 	private ChatModeratorModInitializer modInitializer;
 
 	void init(ChatModeratorModInitializer modInitializer) {
-		this.modInitializer = modInitializer;
+		this.modInitializer = requireNonNull(modInitializer);
 		try {
 			this.reloadConfig();
 		} catch (IOException err) {

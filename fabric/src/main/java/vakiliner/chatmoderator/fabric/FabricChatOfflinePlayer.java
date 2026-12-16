@@ -1,5 +1,6 @@
 package vakiliner.chatmoderator.fabric;
 
+import static java.util.Objects.requireNonNull;
 import java.util.Date;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.server.MinecraftServer;
@@ -11,7 +12,7 @@ public class FabricChatOfflinePlayer extends vakiliner.chatcomponentapi.fabric.F
 
 	public FabricChatOfflinePlayer(FabricChatModerator manager, MinecraftServer server, GameProfile gameProfile) {
 		super(FabricChatModerator.PARSER, server, gameProfile);
-		this.manager = manager;
+		this.manager = requireNonNull(manager);
 	}
 
 	@Deprecated

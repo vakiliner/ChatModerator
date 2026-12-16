@@ -1,5 +1,6 @@
 package vakiliner.chatmoderator.forge;
 
+import static java.util.Objects.requireNonNull;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -51,7 +52,7 @@ public class ForgeChatModerator extends ChatModerator {
 	private ChatModeratorModInitializer modInitializer;
 
 	void init(ChatModeratorModInitializer modInitializer) {
-		this.modInitializer = modInitializer;
+		this.modInitializer = requireNonNull(modInitializer);
 		try {
 			this.reloadConfig();
 		} catch (IOException err) {
