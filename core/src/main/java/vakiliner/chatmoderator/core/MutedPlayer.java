@@ -69,7 +69,7 @@ public class MutedPlayer {
 	public long getExpirationTimestamp() {
 		Integer duration = this.duration;
 		if (duration == null) return -1;
-		return this.given.getTime() + this.duration * 1_000l;
+		return this.given.getTime() + this.duration * 1000L;
 	}
 
 	public Date getExpirationAt() {
