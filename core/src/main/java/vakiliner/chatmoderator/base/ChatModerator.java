@@ -10,6 +10,8 @@ import java.nio.file.Path;
 import java.util.Collection;
 import java.util.Date;
 import java.util.Map;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
 import com.google.common.collect.Maps;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
@@ -36,6 +38,11 @@ import vakiliner.chatmoderator.core.automod.EventType;
 import vakiliner.chatmoderator.core.automod.MessageActions;
 
 public abstract class ChatModerator {
+	public static final ScheduledExecutorService SCHEDULED_FILE_SAVE_SERVICE = Executors.newSingleThreadScheduledExecutor((r) -> {
+		Thread thread = new Thread(r);
+		thread.setDaemon(true);
+		return thread;
+	});
 	public static final int CONFIG_VERSION = Short.MIN_VALUE + 3;
 	public static final String ID = "chatmoderator";
 	public static ChatModerator MANAGER;
